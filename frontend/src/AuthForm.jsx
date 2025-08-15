@@ -39,6 +39,21 @@ export default function AuthForm() {
     setIsLoading(true);
     setError(null);
     setSuccess(null);
+
+    // Temporary bypass for demo login
+    if (
+      isLogin &&
+      formData.username === "husain" &&
+      formData.password === "password"
+    ) {
+      localStorage.setItem("token", "demo-token");
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 500);
+      setIsLoading(false);
+      return;
+    }
+
     try {
       const url = isLogin
         ? "http://localhost:5000/api/auth/login"
