@@ -30,14 +30,25 @@ export default function Dashboard() {
   const [editId, setEditId] = useState(null);
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
+  const isDemoUser = localStorage.getItem("token") === "demo-token";
 
   useEffect(() => {
     if (!token) navigate("/auth");
-    fetchTasks();
+    if (isDemoUser) {
+      const localTasks = JSON.parse(localStorage.getItem("demoTasks") || "[]");
+      setTasks(localTasks);
+    } else {
+      fetchTasks();
+    }
     // eslint-disable-next-line
   }, []);
 
   const fetchTasks = async () => {
+    if (isDemoUser) {
+      const localTasks = JSON.parse(localStorage.getItem("demoTasks") || "[]");
+      setTasks(localTasks);
+      return;
+    }
     const res = await fetch("http://localhost:5000/api/tasks", {
       headers: { Authorization: token },
     });
@@ -51,6 +62,21 @@ export default function Dashboard() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isDemoUser) {
+      let localTasks = JSON.parse(localStorage.getItem("demoTasks") || "[]");
+      if (editId) {
+        localTasks = localTasks.map((t) =>
+          t._id === editId ? { ...form, _id: editId } : t
+        );
+      } else {
+        localTasks.push({ ...form, _id: Date.now().toString() });
+      }
+      localStorage.setItem("demoTasks", JSON.stringify(localTasks));
+      setTasks(localTasks);
+      setForm({ name: "", description: "", time: "", date: "" });
+      setEditId(null);
+      return;
+    }
     if (editId) {
       await fetch(`http://localhost:5000/api/tasks/${editId}`, {
         method: "PUT",
@@ -80,6 +106,17 @@ export default function Dashboard() {
   };
 
   const handleDelete = async (id) => {
+    if (isDemoUser) {
+      let localTasks = JSON.parse(localStorage.getItem("demoTasks") || "[]");
+      localTasks = localTasks.filter((t) => t._id !== id);
+      localStorage.setItem("demoTasks", JSON.stringify(localTasks));
+      setTasks(localTasks);
+      if (editId === id) {
+        setForm({ name: "", description: "", time: "", date: "" });
+        setEditId(null);
+      }
+      return;
+    }
     await fetch(`http://localhost:5000/api/tasks/${id}`, {
       method: "DELETE",
       headers: { Authorization: token },

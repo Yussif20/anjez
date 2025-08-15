@@ -13,6 +13,7 @@
   - Protected all task routes with JWT authentication
   - Configured environment variables in `.env`
 - Frontend setup:
+
   - Deleted old React app, re-initialized frontend using Vite
   - Installed Tailwind CSS and configured with Vite
   - All main pages (Register, Login, Dashboard) created and styled with Tailwind CSS
@@ -23,7 +24,8 @@
   - Loading overlays and spinners now match the app theme
   - Date and time fields use proper input types for better UX
   - Lucide-react icons for all main actions
-- MongoDB installation (by user)
+
+- Temporary demo mode: If the backend is not deployed, you can log in with username `husain` and password `password`. In this mode, all tasks are saved, edited, and deleted in your browser's local storage (no backend/database required). Remove this workaround after backend deployment for security.
 
 ## What Is Left
 
