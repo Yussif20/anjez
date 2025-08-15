@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+a,
+button {
+  cursor: pointer;
+}
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  overflow-x: hidden;
+}
